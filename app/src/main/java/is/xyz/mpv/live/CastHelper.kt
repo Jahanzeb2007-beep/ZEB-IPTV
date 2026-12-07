@@ -14,7 +14,7 @@ import com.google.android.gms.cast.framework.OptionsProvider
 import com.google.android.gms.cast.framework.SessionManagerListener
 import com.google.android.gms.cast.framework.CastOptions
 import com.google.android.gms.cast.framework.SessionProvider
-import com.google.android.gms.cast.framework.media.CastMediaControlIntent
+import com.google.android.gms.cast.CastMediaControlIntent
 
 /** Declared in the manifest: use Google's default media receiver (no extra receiver app needed). */
 class CastOptionsProvider : OptionsProvider {

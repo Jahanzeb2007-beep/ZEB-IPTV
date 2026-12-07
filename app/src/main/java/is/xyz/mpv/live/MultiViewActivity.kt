@@ -3,7 +3,7 @@ package `is`.xyz.mpv.live
 import `is`.xyz.mpv.R
 import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.Gravity
+import android.view.Gravity
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle

@@ -22,7 +22,7 @@ internal object UiKit {
         }
         val bar = MaterialToolbar(c).apply {
             this.title = title
-            setTitleTextAppearance(R.style.TextAppearance_Nazara_Brand)
+            setTitleTextAppearance(c, R.style.TextAppearance_Nazara_Brand)
             setNavigationIcon(R.drawable.ic_back)
             setNavigationIconTint(c.getColor(R.color.nz_text))
             setNavigationOnClickListener { c.finish() }
