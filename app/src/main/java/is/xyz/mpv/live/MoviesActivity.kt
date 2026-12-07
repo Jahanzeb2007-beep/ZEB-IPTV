@@ -50,7 +50,7 @@ class MoviesActivity : AppCompatActivity() {
     private var generation = 0
 
     private val categories = listOf(
-        "Popular" to "", "Comedy" to "comedy", "Drama" to "drama", "Romance" to "romance",
+        "Popular" to "", "Hindi / Urdu (Open)" to "@desi", "Comedy" to "comedy", "Drama" to "drama", "Romance" to "romance",
         "Action & Adventure" to "adventure", "Crime" to "crime", "Mystery" to "mystery",
         "Thriller" to "thriller", "Horror" to "horror", "Sci-Fi" to "sci-fi",
         "Western" to "western", "War" to "war", "Musical" to "musical",
@@ -58,7 +58,7 @@ class MoviesActivity : AppCompatActivity() {
         "Documentary" to "documentary", "Silent Film" to "silent film",
         // New in 1.8: shorts, dramas, kids, HD (all from the Internet Archive; legal / open licences only)
         "Short Films" to "@shorts", "Short Dramas" to "@shortdrama", "TV Series & Dramas" to "@series",
-        "Kids Cartoons" to "@kids", "HD Movies" to "@hd",
+        "Kids Cartoons" to "@kids", "Kids Films" to "@kidsfilms", "HD Movies" to "@hd",
         // Other public collections (legal): tag starts with "@"
         "Archive: Cartoons" to "@cartoons", "Archive: Sci-Fi & Horror" to "@scifi",
         "Archive: Films collection" to "@films", "Wikimedia Commons" to "@commons"
@@ -162,7 +162,9 @@ class MoviesActivity : AppCompatActivity() {
                         if (res.isEmpty()) {
                             exhausted = true
                         } else {
-                            movies.addAll(res)
+                            val seen = HashSet<String>()
+                            for (m in movies) seen.add(m.url)
+                            for (m in res) if (seen.add(m.url)) movies.add(m)
                             page = p + 1
                             adapter.submit(ArrayList(movies))
                         }
@@ -215,6 +217,10 @@ class MoviesActivity : AppCompatActivity() {
                 "OR \"drama series\") OR title:(\"short drama\" OR \"web series\" OR \"mini series\")) AND $cc"
             "@series" -> "collection:(classic_tv) AND mediatype:(movies)"
             "@kids" -> "collection:(animationandcartoons OR classic_cartoons) AND mediatype:(movies)"
+            "@kidsfilms" -> "collection:(animationandcartoons OR classic_cartoons OR feature_films OR moviesandfilms) AND mediatype:(movies) AND " +
+                "(subject:(animation OR animated OR cartoon OR cartoons OR kids OR children OR family) OR title:(cartoon OR animated))"
+            "@desi" -> "mediatype:(movies) AND (subject:(bollywood OR hindi OR urdu OR pakistani OR \"indian cinema\") OR title:(hindi OR urdu)) AND " +
+                "($cc OR licenseurl:(*publicdomain*))"
             "@hd" -> "collection:(feature_films OR moviesandfilms) AND mediatype:(movies) AND format:(\"h.264 HD\")"
             else -> {
                 val sb = StringBuilder("collection:(" + archiveCollection(subj) + ") AND mediatype:(movies)")
@@ -224,13 +230,24 @@ class MoviesActivity : AppCompatActivity() {
         }
     }
 
+    /** Only items that really have a streamable video file, so taps do not end in "movie failed". */
+    private val playable = " AND format:(\"h.264\" OR \"MPEG4\" OR \"512Kb MPEG4\" OR \"h.264 HD\")"
+
     private fun fetchPage(subj: String, q: String, page: Int): List<Channel>? {
         if (subj == "@commons") return fetchCommons(q, page)
+        val res = fetchArchive(subj, q, page, true)
+        // If the stricter "playable" filter finds nothing on the first page, retry without it.
+        if (res != null && res.isEmpty() && page == 1) return fetchArchive(subj, q, page, false)
+        return res
+    }
+
+    private fun fetchArchive(subj: String, q: String, page: Int, onlyPlayable: Boolean): List<Channel>? {
         val sb = StringBuilder(baseQuery(subj))
         if (q.isNotEmpty()) {
             val clean = q.replace("\"", " ").replace("(", " ").replace(")", " ").trim()
-            if (clean.isNotEmpty()) sb.append(" AND title:(").append(clean).append(")")
+            if (clean.isNotEmpty()) sb.append(" AND (title:(").append(clean).append(") OR subject:(").append(clean).append("))")
         }
+        if (onlyPlayable) sb.append(playable)
         val url = "https://archive.org/advancedsearch.php?q=" + Uri.encode(sb.toString()) +
             "&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&sort%5B%5D=downloads+desc" +
             "&rows=60&page=" + page + "&output=json"
@@ -283,7 +300,10 @@ class MoviesActivity : AppCompatActivity() {
     }
 
     /** Picks a streamable file (prefers the standard H.264 MP4) from the item's file list. */
+    private val resolvedCache = java.util.concurrent.ConcurrentHashMap<String, String>()
+
     private fun resolveFile(id: String): String? {
+        resolvedCache[id]?.let { return it }
         val body = httpGet("https://archive.org/metadata/" + Uri.encode(id)) ?: return null
         try {
             val files = JSONObject(body).getJSONArray("files")
@@ -306,7 +326,9 @@ class MoviesActivity : AppCompatActivity() {
                 }
             }
             val pick = hd ?: h264 ?: anyMp4 ?: ogv ?: return null
-            return "https://archive.org/download/" + Uri.encode(id) + "/" + Uri.encode(pick, "/")
+            val link = "https://archive.org/download/" + Uri.encode(id) + "/" + Uri.encode(pick, "/")
+            resolvedCache[id] = link
+            return link
         } catch (e: Exception) {
             return null
         }
