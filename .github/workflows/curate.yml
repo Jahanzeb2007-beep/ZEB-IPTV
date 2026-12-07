@@ -1,0 +1,39 @@
+name: curate-playlists
+
+# Builds playlists/pk|in|us.m3u from the iptv-org API + playlists + mirrors, tests every stream,
+# saves only the working ones in playlists/. Runs twice a day and on demand.
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: curate
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test channels
+        run: python3 tools/curate.py
+      - name: Save results
+        run: |
+          git config user.name "nazara-bot"
+          git config user.email "nazara-bot@users.noreply.github.com"
+          git pull --rebase -q || true
+          git add playlists
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update working channel lists"
+            git push
+          fi
