@@ -4,6 +4,7 @@ name: auto-unzip
 # This workflow unzips it, replaces the old code (keeps .github and playlists/), deletes the zip,
 # and starts the "build" workflow by itself.
 on:
+  workflow_dispatch:      # <-- this adds the "Run workflow" button
   push:
     branches: [main, master]
     paths:
@@ -53,3 +54,4 @@ jobs:
           git commit -q -m "Unzipped new source"
           git push
           gh workflow run build.yml --ref "${GITHUB_REF_NAME}"
+          
