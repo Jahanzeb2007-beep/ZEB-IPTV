@@ -179,7 +179,7 @@ Build steps are in [`DEVELOPER.md`](DEVELOPER.md). Signing and releasing are in 
 
 <div align="center">
 
-**ZEB IPTV** &nbsp;·&nbsp; Free software under the [GNU GPL v2](LICENSE)
+**ZEB IPTV** &nbsp;·&nbsp; Free software under the [GNU GPL v3](LICENSE)
 
 <sub>Built with open-source software, including [mpv](https://github.com/mpv-player/mpv) and [mpv-android](https://github.com/mpv-android/mpv-android). Guides and logos from community projects such as [iptv-org](https://github.com/iptv-org). Free movies by the [Internet Archive](https://archive.org).</sub>
 
