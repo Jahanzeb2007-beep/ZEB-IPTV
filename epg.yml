@@ -1,0 +1,42 @@
+name: epg-daily
+
+# Builds the merged Pakistan + India guides once a day at a fixed time
+# (21:30 UTC = 02:30 Pakistan time). Run it once by hand (Run workflow); after
+# that GitHub starts it by itself every day.
+# Files go to the separate branch "epg-data" (always one single commit, so the
+# repo never grows).
+on:
+  schedule:
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epg-daily
+  cancel-in-progress: false
+
+jobs:
+  epg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build guides
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/build_epg.py
+      - name: Publish to epg-data branch
+        run: |
+          cd out
+          ls -l
+          git init -q -b epg-data
+          git config user.name "zeb-epg-bot"
+          git config user.email "zeb-epg-bot@users.noreply.github.com"
+          git add .
+          git commit -q -m "EPG $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" epg-data
