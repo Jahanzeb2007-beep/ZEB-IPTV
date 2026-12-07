@@ -16,6 +16,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <application
+        android:name=".ZebApp"
         android:allowBackup="false"
         android:resizeableActivity="true"
         android:requestLegacyExternalStorage="true"
@@ -212,6 +213,7 @@
         <activity
             android:name=".live.LiveActivity"
             android:exported="true"
+            android:clearTaskOnLaunch="true"
             android:theme="@style/Theme.Nazara">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

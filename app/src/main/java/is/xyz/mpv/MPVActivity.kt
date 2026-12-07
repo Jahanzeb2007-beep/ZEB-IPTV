@@ -304,8 +304,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
 
         player.addObserver(this)
-        player.initialize(filesDir.path, cacheDir.path)
-        player.playFile(filepath)
+        try {
+            player.initialize(filesDir.path, cacheDir.path)
+            player.playFile(filepath)
+        } catch (e: Throwable) {
+            Log.e(TAG, "Player failed to start", e)
+            showToast("Player error: " + e.javaClass.simpleName + " " + (e.message ?: ""))
+            finishWithResult(RESULT_CANCELED)
+            return
+        }
 
         mediaSession = initMediaSession()
         updateMediaSession()

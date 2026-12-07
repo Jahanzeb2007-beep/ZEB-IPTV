@@ -141,6 +141,33 @@ class LiveActivity : AppCompatActivity() {
 
         buildChips(Sources.DEFAULT_TAB)
         autoUpdateCheck()
+        showLastCrash()
+    }
+
+    /** If the app crashed last time, show the real reason once (and let the user copy it). */
+    private fun showLastCrash() {
+        val f = java.io.File(filesDir, `is`.xyz.mpv.ZebApp.CRASH_FILE)
+        if (!f.exists()) return
+        val text = try { f.readText() } catch (e: Exception) { return }
+        f.delete()
+        val tv = TextView(this)
+        tv.text = text.take(6000)
+        tv.textSize = 11f
+        tv.setTextIsSelectable(true)
+        val pad = Utils.convertDp(this, 16f)
+        tv.setPadding(pad, pad, pad, pad)
+        val sv = android.widget.ScrollView(this)
+        sv.addView(tv)
+        AlertDialog.Builder(this)
+            .setTitle("Last crash reason")
+            .setView(sv)
+            .setPositiveButton("Copy") { _, _ ->
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                cm.setPrimaryClip(ClipData.newPlainText("crash", text))
+                Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     // ------------------------------------------------------------------ update pop-up

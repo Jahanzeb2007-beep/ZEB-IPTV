@@ -157,7 +157,7 @@ class MoviesActivity : AppCompatActivity() {
                     loading = false
                     progress.visibility = View.GONE
                     if (res == null) {
-                        status.text = getString(R.string.nazara_load_failed)
+                        status.text = getString(R.string.nazara_load_failed) + " (" + lastError + ")"
                     } else {
                         if (res.isEmpty()) {
                             exhausted = true
@@ -235,14 +235,20 @@ class MoviesActivity : AppCompatActivity() {
 
     private fun fetchPage(subj: String, q: String, page: Int): List<Channel>? {
         if (subj == "@commons") return fetchCommons(q, page)
-        val res = fetchArchive(subj, q, page, true)
-        // If the stricter "playable" filter finds nothing on the first page, retry without it.
-        if (res != null && res.isEmpty() && page == 1) return fetchArchive(subj, q, page, false)
+        // 1) strict (only items with a streamable file)  2) relaxed  3) the plain collection.
+        // Whenever one step finds nothing (or the server rejects the long query) the next one is tried,
+        // so the list is never empty just because one filter is too tight.
+        var res = fetchArchive(subj, q, page, true, false)
+        if (res.isNullOrEmpty()) res = fetchArchive(subj, q, page, false, false) ?: res
+        if (res.isNullOrEmpty() && q.isEmpty()) res = fetchArchive(subj, q, page, false, true) ?: res
         return res
     }
 
-    private fun fetchArchive(subj: String, q: String, page: Int, onlyPlayable: Boolean): List<Channel>? {
-        val sb = StringBuilder(baseQuery(subj))
+    private fun fetchArchive(subj: String, q: String, page: Int, onlyPlayable: Boolean, simple: Boolean): List<Channel>? {
+        val sb = StringBuilder(
+            if (simple) "collection:(" + archiveCollection(if (subj == "@scifi" || subj == "@cartoons" || subj == "@films") subj else "") + ") AND mediatype:(movies)"
+            else baseQuery(subj)
+        )
         if (q.isNotEmpty()) {
             val clean = q.replace("\"", " ").replace("(", " ").replace(")", " ").trim()
             if (clean.isNotEmpty()) sb.append(" AND (title:(").append(clean).append(") OR subject:(").append(clean).append("))")
@@ -334,17 +340,21 @@ class MoviesActivity : AppCompatActivity() {
         }
     }
 
+    @Volatile private var lastError = ""
+
     private fun httpGet(url: String): String? {
         var conn: HttpURLConnection? = null
         try {
             conn = URL(url).openConnection() as HttpURLConnection
-            conn.connectTimeout = 10000
-            conn.readTimeout = 20000
+            conn.connectTimeout = 12000
+            conn.readTimeout = 25000
             conn.instanceFollowRedirects = true
             conn.setRequestProperty("User-Agent", "ZebIPTV/1.0")
-            if (conn.responseCode != 200) return null
+            val code = conn.responseCode
+            if (code != 200) { lastError = "HTTP $code"; return null }
             return conn.inputStream.bufferedReader().use { it.readText() }
         } catch (e: Exception) {
+            lastError = e.javaClass.simpleName + (e.message?.let { ": " + it.take(60) } ?: "")
             return null
         } finally {
             try { conn?.disconnect() } catch (e: Exception) { }
