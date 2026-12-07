@@ -227,6 +227,21 @@
             android:theme="@style/Theme.Nazara" />
 
         <activity
+            android:name=".live.ZebSettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nazara" />
+
+        <activity
+            android:name=".live.UpdateActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nazara" />
+
+        <activity
+            android:name=".live.InfoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Nazara" />
+
+        <activity
             android:name=".live.MultiViewActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"

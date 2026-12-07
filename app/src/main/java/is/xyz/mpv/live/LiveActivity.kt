@@ -102,6 +102,7 @@ class LiveActivity : AppCompatActivity() {
                 R.id.action_add -> guarded { showAddDialog() }
                 R.id.action_open -> guarded { startActivity(Intent(this, MainActivity::class.java)) }
                 R.id.action_settings -> guarded { startActivity(Intent(this, PreferenceActivity::class.java)) }
+                R.id.action_zeb_settings -> startActivity(Intent(this, ZebSettingsActivity::class.java))
                 R.id.action_movies -> guarded { startActivity(Intent(this, MoviesActivity::class.java)) }
                 R.id.action_epg -> guarded { showEpgDialog() }
                 R.id.action_groups -> showGroupsDialog()
@@ -139,6 +140,62 @@ class LiveActivity : AppCompatActivity() {
         })
 
         buildChips(Sources.DEFAULT_TAB)
+        autoUpdateCheck()
+    }
+
+    // ------------------------------------------------------------------ update pop-up
+
+    /** At most every 12 h: ask GitHub for a newer release and, if there is one, slide a banner in from the top. */
+    private fun autoUpdateCheck() {
+        val p = PreferenceManager.getDefaultSharedPreferences(this)
+        if (!p.getBoolean(Updater.PREF_AUTO, true)) return
+        val last = p.getLong(Updater.PREF_LAST, 0)
+        if (System.currentTimeMillis() - last < Updater.CHECK_EVERY_MS) return
+        Thread {
+            val info = Updater.fetch()
+            if (info != null) p.edit().putLong(Updater.PREF_LAST, System.currentTimeMillis()).apply()
+            if (info != null && info.newer) {
+                main.post { if (!isFinishing && !isDestroyed) showUpdateBanner(info) }
+            }
+        }.start()
+    }
+
+    private fun showUpdateBanner(info: Updater.Info) {
+        val host = findViewById<android.view.ViewGroup>(android.R.id.content)
+        val dp = resources.displayMetrics.density
+        val banner = TextView(this).apply {
+            text = this@LiveActivity.getString(R.string.zeb_update_banner, info.tag)
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 14.5f
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            setPadding((18 * dp).toInt(), (14 * dp).toInt(), (18 * dp).toInt(), (14 * dp).toInt())
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(this@LiveActivity.getColor(R.color.nazara_primary))
+                cornerRadius = 16 * dp
+            }
+            elevation = 12 * dp
+            isClickable = true
+            isFocusable = true
+            alpha = 0f
+            translationY = -80 * dp
+        }
+        banner.setOnClickListener {
+            host.removeView(banner)
+            startActivity(Intent(this@LiveActivity, UpdateActivity::class.java))
+        }
+        val sbId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        val sb = if (sbId > 0) resources.getDimensionPixelSize(sbId) else (24 * dp).toInt()
+        val lp = android.widget.FrameLayout.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP
+        ).apply { setMargins((16 * dp).toInt(), sb + (8 * dp).toInt(), (16 * dp).toInt(), 0) }
+        host.addView(banner, lp)
+        banner.animate().alpha(1f).translationY(0f).setDuration(300).start()
+        main.postDelayed({
+            banner.animate().alpha(0f).translationY(-80 * dp).setDuration(300)
+                .withEndAction { host.removeView(banner) }.start()
+        }, 7000)
     }
 
     override fun onResume() {

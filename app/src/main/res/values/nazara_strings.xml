@@ -130,4 +130,30 @@
     <string name="nazara_epgsearch_hint">Programme name</string>
     <string name="nazara_epgsearch_btn">Search</string>
     <string name="nazara_epgsearch_none">No programme found in the next 48 hours</string>
+
+    <!-- Settings / Updates / About / Terms -->
+    <string name="zeb_menu_settings">Settings, updates and about</string>
+    <string name="zeb_settings_title">Settings</string>
+    <string name="zeb_version">Version %1$s</string>
+    <string name="zeb_updates">Updates</string>
+    <string name="zeb_updates_sub">Check for a new version and download it</string>
+    <string name="zeb_about">About us</string>
+    <string name="zeb_about_sub">What Zeb IPTV is and what it can do</string>
+    <string name="zeb_terms">Terms of use</string>
+    <string name="zeb_terms_sub">Rules for using the app</string>
+    <string name="zeb_player_sub">Video player, subtitles, gestures and more</string>
+    <string name="zeb_update_idle">Not checked yet</string>
+    <string name="zeb_checking">Checking for updates…</string>
+    <string name="zeb_update_failed">Could not check. Check your internet and try again.</string>
+    <string name="zeb_update_available">New version available: %1$s</string>
+    <string name="zeb_up_to_date">You have the latest version</string>
+    <string name="zeb_last_checked">Last checked: %1$s</string>
+    <string name="zeb_check_now">Check for updates</string>
+    <string name="zeb_download_update">Download update</string>
+    <string name="zeb_auto_update">Tell me when a new version comes</string>
+    <string name="zeb_auto_update_sub">When you open the app, it looks for a new version about every 12 hours and shows a short message at the top.</string>
+    <string name="zeb_update_banner">New version %1$s is ready. Tap to update.</string>
+    <string name="zeb_no_browser">No browser found to open the download.</string>
+    <string name="zeb_about_text">Zeb IPTV is a free player for live TV channels and free movies, made for Android phones and Android TV.\n\nWhat it does\n• Plays live channels from M3U playlists, Xtream logins and the public lists that are checked for you every day.\n• TV guide (EPG) for Pakistan, India and the world, with reminders.\n• Free Movies from the Internet Archive: Bollywood, Hollywood, cartoons, short films and series.\n• Kids mode with a PIN, Cast to TV, Record, two channels at once (Multi-view), speed test, backup and restore.\n• Languages: English, Hindi and Urdu.\n\nZeb IPTV does not own, host or sell any channel or movie. It only plays the links you or the public lists provide. Your favourites, playlists and PIN stay on your device.\n\nIt is built on mpv-android and libmpv and is free software under the GPL-2.0 licence. Source code and new versions: github.com/Jahanzeb2007-beep/ZEB-IPTV</string>
+    <string name="zeb_terms_text">By using Zeb IPTV you agree to these terms.\n\n1. Your content. The app is only a player. You are responsible for the playlists, logins and links you add, and for having the right to watch them in your country.\n2. No content is sold or hosted by us. Channels and movies belong to their owners. We cannot guarantee that any channel works, stays online or is legal where you live.\n3. Free movies come from the Internet Archive and are shown only if they are public domain or have an open licence.\n4. Kids mode and the PIN help you filter content, but they are not a guarantee. Adults should stay with young children.\n5. Updates. The app may ask GitHub for the newest version. Only the link to the file is opened in your browser; nothing is installed without you.\n6. No warranty. The app is given as it is, without any promise, as the GPL-2.0 licence says. Use it at your own risk.\n7. Privacy. We have no accounts. Your data is not sent to us. Playlist and guide links you use are contacted directly from your device.\n8. These terms can change with a new version.</string>
 </resources>
