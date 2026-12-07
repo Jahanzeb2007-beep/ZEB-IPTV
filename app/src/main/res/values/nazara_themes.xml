@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zeb IPTV premium dark look (Live TV + Movies screens) -->
+    <style name="Theme.Nazara" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/nazara_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/nazara_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nazara_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/nazara_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nazara_on_primary_container</item>
+
+        <item name="android:colorBackground">@color/nz_bg</item>
+        <item name="colorSurface">@color/nz_bg</item>
+        <item name="colorOnSurface">@color/nz_text</item>
+        <item name="colorSurfaceVariant">@color/nz_card</item>
+        <item name="colorOnSurfaceVariant">@color/nz_muted</item>
+        <item name="colorOutline">@color/nz_border</item>
+        <item name="colorOutlineVariant">@color/nz_border</item>
+        <item name="colorSurfaceContainerHigh">@color/nz_sheet</item>
+
+        <item name="android:windowBackground">@color/nz_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="alertDialogTheme">@style/Theme.Nazara.AlertDialog</item>
+    </style>
+
+    <style name="Theme.Nazara.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="dialogCornerRadius">24dp</item>
+        <item name="android:colorBackground">@color/nz_sheet</item>
+    </style>
+
+    <style name="TextAppearance.Nazara.Brand" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textColor">@color/nz_text</item>
+    </style>
+</resources>

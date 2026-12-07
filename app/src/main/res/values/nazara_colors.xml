@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="nazara_primary">#E11D48</color>
+    <color name="nazara_primary_container">#4C0519</color>
+    <color name="nazara_on_primary_container">#FFE4E6</color>
+    <color name="nazara_icon_bg">#E11D48</color>
+
+    <!-- Premium dark palette (zinc neutrals, same values as the shadcn/ui dark theme) -->
+    <color name="nz_bg">#09090B</color>
+    <color name="nz_card">#131316</color>
+    <color name="nz_sheet">#18181B</color>
+    <color name="nz_border">#27272A</color>
+    <color name="nz_text">#FAFAFA</color>
+    <color name="nz_muted">#A1A1AA</color>
+    <color name="nz_gold">#F5B642</color>
+    <color name="nz_wine">#3A0B16</color>
+</resources>
