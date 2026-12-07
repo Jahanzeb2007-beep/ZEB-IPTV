@@ -10,7 +10,7 @@ Audience: any Android / GitHub Actions developer. The owner is not a developer, 
 - Android app (Kotlin + Java, based on **mpv-android**, native libmpv built by `buildscripts/`).
 - applicationId `app.zeb.iptv`, minSdk 29, targetSdk 36, versionCode 54 / versionName `zeb-iptv-1.7` (`app/build.gradle`).
 - Live TV (M3U / Xtream), TV guide (EPG), free public-domain movies, record, cast, multi-view,
-  parental control, backup/restore, English / Hindi / Urdu UI. Full feature list: `NAZARA_README.md`.
+  parental control, backup/restore, English / Hindi / Urdu UI. Full feature list: `DEVELOPER.md`.
 - GitHub workflows (`.github/workflows/`):
   - `build.yml`  – builds **debug** APKs (arm64-v8a and armeabi-v7a) on every push.
   - `curate.yml` – every 12 h checks public playlist channels (`tools/curate.py`) and commits results to `playlists/`.
@@ -87,7 +87,13 @@ look dead); new and dead = skip; nsfw / closed / blocklisted channels are droppe
    - [ ] Free Movies screen (Internet Archive + Wikimedia Commons chips)
    - [ ] No crash after 30 minutes of playback on the weak phone
 
-## 5. Release signing (the part that is missing)
+## 5. Release signing
+
+**Current state (v1.10):** `build.yml` already builds the debug + release APKs, signs BOTH with the key stored in the four GitHub secrets
+(`SIGNING_KEYSTORE_B64`, `SIGNING_STORE_PASS`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASS`) using `apksigner`, and publishes a GitHub Release
+(`v<versionName number>`). No Gradle signing config is needed. The older steps below (5.3, 5.4) are kept for reference only.
+Never keep a `.jks` file in the repository.
+
 
 ### 5.1 Create the upload/signing key (do this ONCE, on a trusted computer)
 

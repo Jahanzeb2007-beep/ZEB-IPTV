@@ -48,9 +48,9 @@ printf '%s\n' \
 
 
 if [ -n "$DONT_BUILD_RELEASE" ]; then
-	./gradlew assembleDebug
+	./gradlew assembleDefaultDebug
 else
-	./gradlew assembleDebug assembleRelease
+	./gradlew assembleDefaultDebug assembleDefaultRelease
 	if [ -n "$BUNDLE" ]; then
 		# needs to be a separate invocation due to AGP bugs...
 		./gradlew bundleRelease
