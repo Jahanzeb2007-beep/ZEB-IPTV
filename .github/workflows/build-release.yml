@@ -1,0 +1,123 @@
+name: Build ZEB-IPTV Release
+
+# Sirf haath se chalta hai (Actions -> "Build ZEB-IPTV Release" -> Run workflow).
+# Push / PR par koi workflow nahi chalta. Koi secret ki zaroorat nahi:
+# signing key GitHub khud banata hai aur cache me rakhta hai.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  build:
+    name: build (release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Read version
+        run: |
+          VN=$(grep -oP 'versionName "\K[^"]+' app/build.gradle | head -1)
+          VC=$(grep -oP 'versionCode \K[0-9]+' app/build.gradle | head -1)
+          VER="${VN##*-}"
+          echo "VERSION_NAME=$VN" >> "$GITHUB_ENV"
+          echo "VERSION=$VER"     >> "$GITHUB_ENV"
+          echo "TAG=v$VER"        >> "$GITHUB_ENV"
+          echo "versionName=$VN  versionCode=$VC  tag=v$VER"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf pkg-config libtool ninja-build unzip wget meson gperf nasm
+
+      - name: Native build settings
+        run: |
+          ./buildscripts/include/ci.sh export >> "$GITHUB_ENV"
+          echo "CACHE_MODE=folder" >> "$GITHUB_ENV"
+          echo "CACHE_FOLDER=$HOME/zeb-cache" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/zeb-cache"
+
+      - name: Native cache
+        uses: actions/cache@v6
+        with:
+          path: ~/zeb-cache
+          key: native-prefix-${{ env.CACHE_IDENTIFIER }}
+
+      - name: Install native dependencies
+        run: ./buildscripts/include/ci.sh install
+
+      - name: Build
+        run: ./buildscripts/include/ci.sh build
+
+      # ---- Apni khud ki signing key (GitHub par hi banti hai) ---------------
+      # Pehli baar naya key banta hai aur cache me rehta hai, taaki agli
+      # builds usi key se sign hon aur update install ho sake. Cache 7 din
+      # unused rahe to hat sakta hai: tab naya key banega aur purana app
+      # uninstall karke naya install karna padega.
+      - name: Restore signing key
+        uses: actions/cache@v6
+        with:
+          path: signing
+          key: zeb-iptv-keystore-v1
+
+      - name: Create signing key (if missing)
+        run: |
+          set -e
+          mkdir -p signing
+          if [ ! -f signing/zeb.jks ] || [ ! -f signing/pass.txt ]; then
+            openssl rand -hex 16 > signing/pass.txt
+            keytool -genkeypair \
+              -keystore signing/zeb.jks -storetype PKCS12 \
+              -alias zeb -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$(cat signing/pass.txt)" -keypass "$(cat signing/pass.txt)" \
+              -dname "CN=ZEB IPTV, O=ZEB, C=PK"
+          fi
+
+      - name: Sign release APK
+        run: |
+          set -e
+          SRC="$(ls app/build/outputs/apk/default/release/*-release-unsigned.apk | head -1)"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          mkdir -p dist
+          "$BT/zipalign" -p -f 4 "$SRC" /tmp/aligned.apk
+          PASS="$(cat signing/pass.txt)"
+          "$BT/apksigner" sign \
+            --ks signing/zeb.jks --ks-key-alias zeb \
+            --ks-pass "pass:$PASS" --key-pass "pass:$PASS" \
+            --out "dist/ZEB-IPTV-${VERSION}.apk" /tmp/aligned.apk
+          "$BT/apksigner" verify --print-certs "dist/ZEB-IPTV-${VERSION}.apk"
+          "$BT/aapt" dump badging "dist/ZEB-IPTV-${VERSION}.apk" | grep -E "^(package|sdkVersion|native-code)"
+          SDK="$("$BT/aapt" dump badging "dist/ZEB-IPTV-${VERSION}.apk" | sed -n "s/^sdkVersion:'\([0-9]*\)'.*/\1/p")"
+          if [ "$SDK" -gt 30 ]; then echo "ERROR: minSdk $SDK > 30 (Android 11)"; exit 1; fi
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ZEB-IPTV-apk
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.TAG }}
+          name: ZEB-IPTV ${{ env.VERSION }}
+          body: Ek hi signed release APK.
+          files: dist/*.apk
