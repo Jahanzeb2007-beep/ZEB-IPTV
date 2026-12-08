@@ -63,8 +63,15 @@ jobs:
       - name: Install native dependencies
         run: ./buildscripts/include/ci.sh install
 
+      # Maven Central kabhi kabhi 429 (Too Many Requests) deta hai - dobara try karte hain
       - name: Build
-        run: ./buildscripts/include/ci.sh build
+        run: |
+          for i in 1 2 3 4; do
+            if ./buildscripts/include/ci.sh build; then exit 0; fi
+            echo "Build failed (try $i/4). Waiting before retry..."
+            sleep $((i * 90))
+          done
+          exit 1
 
       # Native libs (libmpv.so) APK ke andar hone chahiye, warna app crash hoti hai
       - name: Check native libs inside APK
