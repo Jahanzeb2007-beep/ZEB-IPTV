@@ -89,9 +89,10 @@ look dead); new and dead = skip; nsfw / closed / blocklisted channels are droppe
 
 ## 5. Release signing
 
-**Current state (v1.10):** `build.yml` already builds the debug + release APKs, signs BOTH with the key stored in the four GitHub secrets
-(`SIGNING_KEYSTORE_B64`, `SIGNING_STORE_PASS`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASS`) using `apksigner`, and publishes a GitHub Release
-(`v<versionName number>`). No Gradle signing config is needed. The older steps below (5.3, 5.4) are kept for reference only.
+**Current state:** `build.yml` builds debug + release APKs and the release AAB, signs all of them with an AUTOMATIC key and publishes a GitHub Release
+(`v<versionName number>`). The first run creates the key and saves it ENCRYPTED on the branch `signing-key`; every later run re-uses it, so updates
+always install over the old app. The only thing you set is ONE secret, `SIGNING_PASSWORD` (any long password). Keep that password; if you lose it,
+delete the branch `signing-key` to start a new key (users then reinstall once). The older steps below (5.1 to 5.4) are kept for reference only.
 Never keep a `.jks` file in the repository.
 
 
