@@ -66,6 +66,20 @@ jobs:
       - name: Build
         run: ./buildscripts/include/ci.sh build
 
+      # Native libs (libmpv.so) APK ke andar hone chahiye, warna app crash hoti hai
+      - name: Check native libs inside APK
+        run: |
+          set -e
+          SRC="$(ls app/build/outputs/apk/default/release/app-default-universal-release-unsigned.apk)"
+          ls -lh "$SRC"
+          unzip -l "$SRC" | grep -E "lib/.*/(libmpv|libplayer)\.so" || true
+          if ! unzip -l "$SRC" | grep -q "lib/armeabi-v7a/libmpv.so"; then
+            echo "ERROR: APK me lib/armeabi-v7a/libmpv.so nahi hai"; exit 1
+          fi
+          if ! unzip -l "$SRC" | grep -q "lib/arm64-v8a/libmpv.so"; then
+            echo "ERROR: APK me lib/arm64-v8a/libmpv.so nahi hai"; exit 1
+          fi
+
       # ---- Apni khud ki signing key (GitHub par hi banti hai) ---------------
       # Pehli baar naya key banta hai aur cache me rehta hai, taaki agli
       # builds usi key se sign hon aur update install ho sake. Cache 7 din
@@ -93,7 +107,7 @@ jobs:
       - name: Sign release APK
         run: |
           set -e
-          SRC="$(ls app/build/outputs/apk/default/release/*-release-unsigned.apk | head -1)"
+          SRC="$(ls app/build/outputs/apk/default/release/app-default-universal-release-unsigned.apk)"
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           mkdir -p dist
           "$BT/zipalign" -p -f 4 "$SRC" /tmp/aligned.apk
