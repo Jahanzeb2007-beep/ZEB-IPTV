@@ -1,5 +1,5 @@
 {
- "time": "2026-12-08 22:44 UTC",
+ "time": "2026-12-09 08:21 UTC",
  "pk": {
   "sources": {
    "iptv-org-api": {
@@ -19,26 +19,26 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 196,
+    "items": 198,
     "new": 0
    }
   },
   "result": "written",
   "channels": 198,
   "candidates": 469,
-  "kept_by_grace": 4,
+  "kept_by_grace": 5,
   "kept_geo_blocked": 0
  },
  "in": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 1968,
-    "new": 1968
+    "items": 1969,
+    "new": 1969
    },
    "iptv-org-playlist": {
     "ok": true,
-    "items": 827,
+    "items": 828,
     "new": 27
    },
    "mirror1": {
@@ -48,26 +48,26 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 5896,
+    "items": 5919,
     "new": 0
    }
   },
   "result": "written",
-  "channels": 5919,
-  "candidates": 8274,
-  "kept_by_grace": 205,
+  "channels": 5923,
+  "candidates": 8275,
+  "kept_by_grace": 212,
   "kept_geo_blocked": 29
  },
  "us": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 3135,
-    "new": 3135
+    "items": 3137,
+    "new": 3137
    },
    "iptv-org-playlist": {
     "ok": true,
-    "items": 1532,
+    "items": 1533,
     "new": 57
    },
    "mirror1": {
@@ -77,14 +77,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 4191,
+    "items": 4215,
     "new": 0
    }
   },
   "result": "written",
-  "channels": 4215,
-  "candidates": 5313,
-  "kept_by_grace": 107,
+  "channels": 4223,
+  "candidates": 5315,
+  "kept_by_grace": 103,
   "kept_geo_blocked": 326
  },
  "kids": {
@@ -111,43 +111,43 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 543,
+    "items": 550,
     "new": 0
    }
   },
   "result": "written",
-  "channels": 550,
+  "channels": 549,
   "candidates": 700,
-  "kept_by_grace": 20,
+  "kept_by_grace": 11,
   "kept_geo_blocked": 62
  },
  "movies": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 1071,
-    "new": 1071
+    "items": 1070,
+    "new": 1070
    },
    "iptv-org-category-movies": {
     "ok": true,
-    "items": 738,
+    "items": 739,
     "new": 2
    },
    "iptv-org-category-classic": {
     "ok": true,
-    "items": 87,
+    "items": 88,
     "new": 0
    },
    "previous-result": {
     "ok": true,
-    "items": 567,
+    "items": 569,
     "new": 0
    }
   },
   "result": "written",
-  "channels": 569,
+  "channels": 575,
   "candidates": 700,
-  "kept_by_grace": 11,
+  "kept_by_grace": 10,
   "kept_geo_blocked": 36
  }
 }
