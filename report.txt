@@ -1,0 +1,79 @@
+[pk] guides.json gave 0 sources
+[in] guides.json gave 0 sources
+[github-search] 1 repos, 1 candidate guide files
+[gitlab-search] 0 projects, 0 candidate guide files
+[pk] FAIL  https://epgshare01.online/epgshare01/epg_ripper_PK1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://epgshare01.online/epgshare01/epg_ripper_PK2.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz  (ValueError: file too big)
+[pk] OK    https://epgshare01.online/epgshare01/epg_ripper_DUMMY_CHANNELS.xml.gz  +0 channels, +0 programmes, 0s
+[pk] FAIL  https://iptv-org.github.io/epg/guides/pk/tvguide.pk.epg.xml  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://iptv-org.github.io/epg/guides/pk/dishtv.pk.epg.xml  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://iptv-org.github.io/epg/guides/pk/pakistantv.epg.xml  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://www.open-epg.com/files/pakistan1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://www.open-epg.com/files/pakistan2.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://raw.githubusercontent.com/iptv-org/epg/master/guides/pk.xml  (HTTPError: HTTP Error 404: Not Found)
+[pk] OK    https://raw.githubusercontent.com/dp247/Freeview-EPG/master/epg.xml  +0 channels, +0 programmes, 0s
+[pk] FAIL  https://raw.githubusercontent.com/BuddyChewChew/EPG/main/epg.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[pk] FAIL  https://raw.githubusercontent.com/azharafridi/pakistan-epg/main/epg.xml  (HTTPError: HTTP Error 404: Not Found)
+[pk] OK    https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/epg/epg.xml  +2 channels, +35 programmes, 1s
+[pk] TOTAL 2 channels, 35 programmes
+[in] OK    https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz  +557 channels, +20526 programmes, 1s
+[in] OK    https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz  +910 channels, +98625 programmes, 3s
+[in] FAIL  https://epgshare01.online/epgshare01/epg_ripper_ALL_SOURCES1.xml.gz  (ValueError: file too big)
+[in] FAIL  https://www.open-epg.com/files/india1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[in] FAIL  https://www.open-epg.com/files/india2.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[in] TOTAL 1467 channels, 119151 programmes
+[world.us] guides.json gave 2 sources
+[world.uk] guides.json gave 2 sources
+[world.gb] guides.json gave 0 sources
+[world.ca] guides.json gave 2 sources
+[world.au] guides.json gave 0 sources
+[world.ae] guides.json gave 0 sources
+[world.sa] guides.json gave 0 sources
+[world.tr] guides.json gave 0 sources
+[world.bd] guides.json gave 0 sources
+[world.lk] guides.json gave 0 sources
+[world.np] guides.json gave 0 sources
+[world.qa] guides.json gave 0 sources
+[world.de] guides.json gave 2 sources
+[world.fr] guides.json gave 2 sources
+[world.es] guides.json gave 2 sources
+[world.it] guides.json gave 0 sources
+[world.br] guides.json gave 0 sources
+[world.mx] guides.json gave 2 sources
+[world.id] guides.json gave 0 sources
+[world.my] guides.json gave 0 sources
+[world.ng] guides.json gave 2 sources
+[world.za] guides.json gave 2 sources
+[world.eg] guides.json gave 0 sources
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz  +792 channels, +34296 programmes, 4s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.xml.gz  +4471 channels, +224021 programmes, 28s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz  +299 channels, +2504 programmes, 3s
+[world] OK    https://epg.kanya.io/us/guide.xml  +2 channels, +129 programmes, 1s
+[world] OK    https://epg.kanya.io/us/guide.xml.gz  +0 channels, +0 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz  +487 channels, +17182 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz  +696 channels, +27882 programmes, 3s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz  +345 channels, +14835 programmes, 2s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_AE1.xml.gz  +912 channels, +39185 programmes, 6s
+[world] FAIL  https://epgshare01.online/epgshare01/epg_ripper_SA1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz  +178 channels, +8110 programmes, 0s
+[world] FAIL  https://epgshare01.online/epgshare01/epg_ripper_BD1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[world] FAIL  https://epgshare01.online/epgshare01/epg_ripper_LK1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[world] FAIL  https://epgshare01.online/epgshare01/epg_ripper_NP1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[world] FAIL  https://epgshare01.online/epgshare01/epg_ripper_QA1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz  +266 channels, +11071 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz  +574 channels, +20215 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz  +256 channels, +11045 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz  +196 channels, +8321 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_BR1.xml.gz  +266 channels, +10955 programmes, 1s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_MX1.xml.gz  +175 channels, +7171 programmes, 0s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_ID1.xml.gz  +283 channels, +6439 programmes, 0s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_MY1.xml.gz  +163 channels, +5719 programmes, 5s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_NG1.xml.gz  +130 channels, +4940 programmes, 0s
+[world] OK    https://epgshare01.online/epgshare01/epg_ripper_ZA1.xml.gz  +145 channels, +5992 programmes, 1s
+[world] FAIL  https://epgshare01.online/epgshare01/epg_ripper_EG1.xml.gz  (HTTPError: HTTP Error 404: Not Found)
+[world] OK    https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/FreeTV_guide.xml.gz  +1171 channels, +53525 programmes, 4s
+[world] OK    https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/UK_lite.xml.gz  +560 channels, +23669 programmes, 1s
+[world] OK    https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/US_lite.xml.gz  +738 channels, +29870 programmes, 7s
+[world] OK    https://epgtalk.com/FreeTV_guide.xml.gz  +0 channels, +0 programmes, 3s
+[world] TOTAL 13105 channels, 567076 programmes
