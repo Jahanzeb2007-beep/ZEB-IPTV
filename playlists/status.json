@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16 05:21 UTC",
+ "time": "2026-12-16 20:31 UTC",
  "pk": {
   "sources": {
    "iptv-org-api": {
@@ -19,14 +19,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 199,
+    "items": 200,
     "new": 0
    }
   },
   "result": "written",
   "channels": 200,
   "candidates": 469,
-  "kept_by_grace": 5,
+  "kept_by_grace": 4,
   "kept_geo_blocked": 0
  },
  "in": {
@@ -48,14 +48,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 5896,
+    "items": 5891,
     "new": 4
    }
   },
   "result": "written",
-  "channels": 5891,
+  "channels": 5905,
   "candidates": 8261,
-  "kept_by_grace": 194,
+  "kept_by_grace": 192,
   "kept_geo_blocked": 29
  },
  "us": {
@@ -77,14 +77,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 4225,
+    "items": 4236,
     "new": 17
    }
   },
   "result": "written",
-  "channels": 4236,
+  "channels": 4237,
   "candidates": 5347,
-  "kept_by_grace": 185,
+  "kept_by_grace": 200,
   "kept_geo_blocked": 326
  },
  "kids": {
@@ -111,14 +111,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 555,
+    "items": 554,
     "new": 0
    }
   },
   "result": "written",
-  "channels": 554,
+  "channels": 552,
   "candidates": 700,
-  "kept_by_grace": 21,
+  "kept_by_grace": 26,
   "kept_geo_blocked": 62
  },
  "movies": {
@@ -140,14 +140,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 591,
+    "items": 590,
     "new": 0
    }
   },
   "result": "written",
-  "channels": 590,
+  "channels": 585,
   "candidates": 700,
-  "kept_by_grace": 21,
+  "kept_by_grace": 23,
   "kept_geo_blocked": 35
  }
 }
