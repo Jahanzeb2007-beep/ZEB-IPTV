@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21 02:57 UTC",
+ "time": "2026-12-21 20:31 UTC",
  "pk": {
   "sources": {
    "iptv-org-api": {
@@ -26,7 +26,7 @@
   "result": "written",
   "channels": 198,
   "candidates": 466,
-  "kept_by_grace": 3,
+  "kept_by_grace": 2,
   "kept_geo_blocked": 0
  },
  "in": {
@@ -48,27 +48,27 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 5805,
+    "items": 5792,
     "new": 4
    }
   },
   "result": "written",
-  "channels": 5792,
+  "channels": 5802,
   "candidates": 8263,
-  "kept_by_grace": 129,
+  "kept_by_grace": 114,
   "kept_geo_blocked": 29
  },
  "us": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 3157,
-    "new": 3157
+    "items": 3166,
+    "new": 3166
    },
    "iptv-org-playlist": {
     "ok": true,
-    "items": 1555,
-    "new": 61
+    "items": 1556,
+    "new": 60
    },
    "mirror1": {
     "ok": true,
@@ -77,14 +77,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 4124,
+    "items": 4143,
     "new": 31
    }
   },
   "result": "written",
-  "channels": 4143,
-  "candidates": 5381,
-  "kept_by_grace": 87,
+  "channels": 4152,
+  "candidates": 5389,
+  "kept_by_grace": 132,
   "kept_geo_blocked": 348
  },
  "kids": {
@@ -111,22 +111,22 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 568,
-    "new": 3
+    "items": 573,
+    "new": 0
    }
   },
   "result": "written",
-  "channels": 573,
+  "channels": 572,
   "candidates": 700,
-  "kept_by_grace": 30,
+  "kept_by_grace": 42,
   "kept_geo_blocked": 64
  },
  "movies": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 1096,
-    "new": 1096
+    "items": 1097,
+    "new": 1097
    },
    "iptv-org-category-movies": {
     "ok": true,
@@ -140,14 +140,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 611,
-    "new": 2
+    "items": 603,
+    "new": 0
    }
   },
   "result": "written",
-  "channels": 603,
+  "channels": 605,
   "candidates": 700,
-  "kept_by_grace": 31,
+  "kept_by_grace": 57,
   "kept_geo_blocked": 40
  }
 }
