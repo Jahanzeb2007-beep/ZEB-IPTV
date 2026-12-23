@@ -1,5 +1,5 @@
 {
- "time": "2026-12-23 03:53 UTC",
+ "time": "2026-12-23 18:21 UTC",
  "pk": {
   "sources": {
    "iptv-org-api": {
@@ -26,19 +26,19 @@
   "result": "written",
   "channels": 198,
   "candidates": 466,
-  "kept_by_grace": 2,
+  "kept_by_grace": 8,
   "kept_geo_blocked": 0
  },
  "in": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 1951,
-    "new": 1951
+    "items": 1953,
+    "new": 1953
    },
    "iptv-org-playlist": {
     "ok": true,
-    "items": 823,
+    "items": 825,
     "new": 27
    },
    "mirror1": {
@@ -48,22 +48,22 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 5801,
-    "new": 7
+    "items": 5798,
+    "new": 6
    }
   },
   "result": "written",
-  "channels": 5798,
-  "candidates": 8265,
-  "kept_by_grace": 125,
+  "channels": 5805,
+  "candidates": 8266,
+  "kept_by_grace": 109,
   "kept_geo_blocked": 28
  },
  "us": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 3083,
-    "new": 3083
+    "items": 3084,
+    "new": 3084
    },
    "iptv-org-playlist": {
     "ok": true,
@@ -77,14 +77,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 4179,
-    "new": 90
+    "items": 4156,
+    "new": 64
    }
   },
   "result": "written",
-  "channels": 4156,
-  "candidates": 5365,
-  "kept_by_grace": 93,
+  "channels": 4151,
+  "candidates": 5340,
+  "kept_by_grace": 73,
   "kept_geo_blocked": 343
  },
  "kids": {
@@ -111,26 +111,26 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 564,
-    "new": 19
+    "items": 582,
+    "new": 0
    }
   },
   "result": "written",
-  "channels": 582,
+  "channels": 580,
   "candidates": 700,
-  "kept_by_grace": 11,
+  "kept_by_grace": 9,
   "kept_geo_blocked": 64
  },
  "movies": {
   "sources": {
    "iptv-org-api": {
     "ok": true,
-    "items": 1049,
-    "new": 1049
+    "items": 1050,
+    "new": 1050
    },
    "iptv-org-category-movies": {
     "ok": true,
-    "items": 766,
+    "items": 767,
     "new": 6
    },
    "iptv-org-category-classic": {
@@ -140,14 +140,14 @@
    },
    "previous-result": {
     "ok": true,
-    "items": 601,
-    "new": 17
+    "items": 618,
+    "new": 0
    }
   },
   "result": "written",
-  "channels": 618,
+  "channels": 619,
   "candidates": 700,
-  "kept_by_grace": 4,
+  "kept_by_grace": 13,
   "kept_geo_blocked": 43
  }
 }
